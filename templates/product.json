@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "kolibri-landing",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

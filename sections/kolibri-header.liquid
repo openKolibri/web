@@ -1,0 +1,32 @@
+<header class="w-full z-50 bg-[#131313]/90 backdrop-blur-md border-b border-[#603E39]/20 flex justify-center px-6 py-4 flex-shrink-0 relative">
+<div class="grid grid-cols-3 items-center w-full max-w-[1600px]">
+  <!-- Left: Empty Spacer -->
+  <div class="flex items-center justify-start invisible pointer-events-none">
+    <div class="w-10 h-10"></div>
+  </div>
+
+  <!-- Center: Empty Spacer -->
+  <div class="flex items-center justify-center invisible pointer-events-none">
+    <div class="w-10 h-10"></div>
+  </div>
+
+  <!-- Right: Empty Spacer (to keep center balanced) -->
+  <div class="flex justify-end invisible pointer-events-none">
+    <div class="w-10 h-10"></div>
+  </div>
+</div>
+</header>
+
+{% schema %}
+{
+  "name": "Kolibri Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Menu"
+    }
+  ]
+}
+{% endschema %}

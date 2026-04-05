@@ -1,0 +1,345 @@
+<!-- Signature Register Header -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full max-w-[1600px] mx-auto md:px-6 relative">
+<div class="col-span-12 pt-8 flex justify-center px-6 md:px-0">
+  <a href="/" class="block decoration-none">
+    <img alt="KOLIBRI" class="h-16 w-auto brightness-200" src="{{ 'kolibriText.svg' | asset_url }}"/>
+  </a>
+</div>
+<div class="col-span-12 py-3 border-b border-outline-variant/20 flex-shrink-0 px-6 md:px-0">
+  <div class="font-label text-[10px] text-primary flex flex-wrap justify-center gap-6 py-1 uppercase tracking-widest">
+    <span>REGISTRY_ID: /hlo/90/accel</span>
+    <span>STATUS: BUILD_INITIALIZED</span>
+    <span>LOCATION: BERLIN, DE</span>
+    <span>VERSION: 0v7</span>
+  </div>
+</div>
+
+{% assign target_product = section.settings.product | default: product %}
+{% if target_product == blank and request.page_type != 'product' %}
+  {% assign target_product = all_products.first %}
+{% endif %}
+
+<div class="col-span-12 lg:col-span-7 space-y-4 md:space-y-6 pb-6 lg:pb-0 lg:pr-3">
+  <!-- Hero Asset (Technical Gallery) -->
+  <section class="bg-surface-container-low border-b border-outline-variant/10 md:border md:border-outline-variant/10 relative group overflow-hidden" id="product-gallery">
+    <div class="aspect-square w-full overflow-hidden bg-surface-container-lowest flex items-center justify-center relative">
+      {% if target_product != blank and target_product.images.size > 0 %}
+        {% for image in target_product.images %}
+          <div class="gallery-slide absolute inset-0 transition-opacity duration-500 {% if forloop.first %}opacity-100 z-10{% else %}opacity-0 z-0{% endif %}" data-index="{{ forloop.index0 }}">
+            <img class="w-full h-full object-cover" src="{{ image | img_url: '1200x' }}" alt="{{ image.alt | default: target_product.title | escape }}"/>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="gallery-slide absolute inset-0 z-10 opacity-100">
+          <img class="w-full h-full object-cover opacity-60 mix-blend-screen" alt="Technical macro photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvxYq5tnCIc2R4z1A5Ezo1BxQ5FWJB_JNa7vH6cV1MhUzeJLIkaAyvXj_QddLgI9adRygZt6v4KHoiqNv06a4Rk8HfvFpX1ef1SN5mHtiAK5D2VITlFkN5qVsy3OxV6gq1OomyzFM7_WNBffR9rL9i5KTPedMu1KFJ3aAWxI78B8HhQaMGaV3PMCN7g4n1zv4TXuMgamFowVcItZ1W2O9sLQWDin-_wEHksRmjK9S3h6fdN84NA4EnZaASVeglAPhTjW2fypd306M"/>
+        </div>
+      {% endif %}
+
+      <!-- Technical HUD Overlay -->
+      <div class="hidden md:block absolute top-4 right-4 bg-background/80 backdrop-blur-md p-4 border border-outline-variant/20 font-label text-[11px] text-on-surface z-20 pointer-events-none select-none">
+        <p class="mb-1 text-primary text-[12px] font-bold">SCAN: VALIDATED</p>
+        <p>OBJECT: KINETIC_RESPONSE_ARRAY</p>
+        <p>RESOLUTION: 90_PXL</p>
+        <p>SENSE: 3DOF_ACCEL</p>
+        <p>PWR: CR2032</p>
+      </div>
+
+      <!-- Navigation Arrows -->
+      {% if target_product.images.size > 1 %}
+        <button onclick="kolibriChangeSlide(this, -1)" class="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-background/60 hover:bg-inverse-primary/80 text-white z-30 transition-all active:scale-90 border border-outline-variant/20">
+          <span class="material-symbols-outlined text-sm">arrow_back_ios</span>
+        </button>
+        <button onclick="kolibriChangeSlide(this, 1)" class="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-background/60 hover:bg-inverse-primary/80 text-white z-30 transition-all active:scale-90 border border-outline-variant/20">
+          <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+        </button>
+      {% endif %}
+    </div>
+
+    <!-- Synchronized Thumbnail Grid & Activity Status -->
+    <div class="p-6 bg-[#0F0F10] border-t border-outline-variant/10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+        <!-- Hardware Selection Filmstrip -->
+        <div class="flex flex-col gap-4 w-full md:w-auto overflow-visible items-center md:items-start">
+          <div class="flex items-center gap-2">
+            <div class="w-1.5 h-1.5 bg-primary animate-pulse"></div>
+            <span class="font-label text-[9px] uppercase tracking-[0.3em] text-on-surface/40">SELECT_DIAGNOSTIC_ANGLE</span>
+          </div>
+          
+          <div class="flex gap-4 overflow-x-auto no-scrollbar py-2 justify-center lg:justify-start">
+            {% for image in target_product.images %}
+              <button onclick="kolibriSetSlide(this, {{ forloop.index0 }})" 
+                class="thumbnail-btn flex flex-col items-center gap-3 transition-transform active:scale-95 group"
+                data-index="{{ forloop.index0 }}">
+                <!-- Hardware Frame -->
+                <div class="thumbnail-frame relative w-12 h-12 md:w-16 md:h-16 border-2 transition-all duration-300 {% if forloop.first %}border-primary opacity-100{% else %}border-outline-variant/10 opacity-30{% endif %} overflow-hidden bg-background p-1 group-hover:opacity-80">
+                  <img class="w-full h-full object-cover grayscale transition-all duration-700 {% if forloop.first %}grayscale-0{% endif %}" 
+                    src="{{ image | img_url: '200x200', crop: 'center' }}" 
+                    alt="Scan Offset {{ forloop.index0 }}"/>
+                </div>
+                <!-- Technical Identifier -->
+                <span class="hidden md:block font-label text-[8px] tracking-widest transition-colors duration-300 {% if forloop.first %}text-primary font-bold{% else %}text-on-surface/30{% endif %} id-label">
+                  FIG_0{{ forloop.index }}
+                </span>
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- System Response Area -->
+        <div class="flex flex-col items-end gap-3 border-t md:border-t-0 md:border-l border-outline-variant/10 pt-4 md:pt-0 md:pl-8 text-right self-stretch justify-center">
+          <div class="flex gap-2 items-baseline">
+            <span class="font-label text-xs text-primary uppercase font-bold fig-index-display">FIG_01:</span>
+            <span class="font-label text-[10px] text-on-surface/40 uppercase tracking-widest font-thin">HARDWARE_REVISION</span>
+          </div>
+          <div class="flex items-center gap-4">
+             <div class="flex gap-1.5 text-on-surface/10 scale-90">
+               <div class="w-4 h-1 bg-current transition-colors duration-500 status-bar-part"></div>
+               <div class="w-4 h-1 bg-current transition-colors duration-500 status-bar-part"></div>
+               <div class="w-4 h-1 bg-primary status-bar-part"></div>
+             </div>
+             <p class="font-label text-[9px] text-on-surface/20 uppercase tracking-[0.2em] leading-none">OBJECT_SCAN: COMPLETE</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .z-15 { z-index: 15; }
+    
+    /* Hide number input spinners */
+    input[type=number]::-webkit-outer-spin-button,
+    input[type=number]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+  </style>
+
+  <script>
+    if (typeof kolibriSetSlide !== 'function') {
+      window.kolibriCurrentSlides = window.kolibriCurrentSlides || {};
+
+      window.kolibriSetSlide = function(el, index) {
+        const section = el.closest('section');
+        const slides = section.querySelectorAll('.gallery-slide');
+        const thumbnails = section.querySelectorAll('.thumbnail-btn');
+        const figDisplays = section.querySelectorAll('.fig-index-display');
+        
+        if (slides.length === 0) return;
+        const sectionId = section.id || 'default';
+        window.kolibriCurrentSlides[sectionId] = index;
+        
+        // 1. Update Main Viewport
+        slides.forEach((slide, i) => {
+          if (i === index) {
+            slide.classList.remove('opacity-0', 'z-0');
+            slide.classList.add('opacity-100', 'z-10');
+          } else {
+            slide.classList.remove('opacity-100', 'z-10');
+            slide.classList.add('opacity-0', 'z-0');
+          }
+        });
+
+        // 2. Update Thumbnails
+        thumbnails.forEach((btn, i) => {
+          const frame = btn.querySelector('.thumbnail-frame');
+          const img = btn.querySelector('img');
+          const label = btn.querySelector('.id-label');
+          
+          if (i === index) {
+            frame.classList.remove('border-outline-variant/10', 'opacity-30');
+            frame.classList.add('border-primary', 'opacity-100');
+            img.classList.remove('grayscale');
+            label.classList.remove('text-on-surface/30');
+            label.classList.add('text-primary', 'font-bold');
+          } else {
+            frame.classList.remove('border-primary', 'opacity-100');
+            frame.classList.add('border-outline-variant/10', 'opacity-30');
+            img.classList.add('grayscale');
+            label.classList.add('text-on-surface/30');
+            label.classList.remove('text-primary', 'font-bold');
+          }
+        });
+
+        // 3. Update Sync Metadata
+        figDisplays.forEach(display => {
+          display.innerText = `FIG_0${index + 1}:`;
+        });
+      };
+
+      window.kolibriChangeSlide = function(el, direction) {
+        const section = el.closest('section');
+        const sectionId = section.id || 'default';
+        const slides = section.querySelectorAll('.gallery-slide');
+        let current = window.kolibriCurrentSlides[sectionId] || 0;
+        
+        let nextIndex = current + direction;
+        if (nextIndex >= slides.length) nextIndex = 0;
+        if (nextIndex < 0) nextIndex = slides.length - 1;
+        
+        window.kolibriSetSlide(el, nextIndex);
+      };
+
+      window.kolibriUpdateQty = function(delta) {
+        const qtyInput = document.getElementById('quantity');
+        if (!qtyInput) return;
+        let current = parseInt(qtyInput.value) || 1;
+        let next = current + delta;
+        if (next < 1) next = 1;
+        qtyInput.value = next;
+      };
+    }
+  </script>
+
+  </section>
+</div>
+
+<div class="col-span-12 lg:col-span-5 space-y-4 md:space-y-6 pb-6 lg:pb-0 lg:pl-3 px-6 md:px-0">
+  <!-- Entity Identification -->
+  <section class="bg-surface-container p-6 md:p-8 border border-outline-variant/10">
+    <div class="flex items-start justify-between mb-6 md:mb-8">
+      <div>
+        <h1 class="font-headline text-6xl md:text-8xl font-thin mb-4 tracking-tighter uppercase leading-none opacity-90">{{ target_product.title | default: 'HALO-90' }}</h1>
+        <div class="flex items-center gap-3">
+          <span class="bg-inverse-primary/20 text-inverse-primary px-2 py-0.5 font-label text-[9px] border border-inverse-primary/30">SKU: {{ target_product.selected_or_first_available_variant.sku | default: 'HLO/90/ACCEL' }}</span>
+          <span class="text-on-surface/40 font-label text-[10px] uppercase">EDITION: 0v7</span>
+        </div>
+      </div>
+    </div>
+    <div class="text-on-surface/80 text-xs md:text-sm leading-relaxed mb-6 md:mb-8 space-y-4">
+      <p>{{ target_product.description | default: 'Small. Precise. Ninety LEDs cast a ring of light that moves with you. Coin cell powered and forged in Berlin. The kind of object that outlasts the night.' }}</p>
+      <p class="text-on-surface/60 italic text-[11px] md:text-xs">The HALO product series is a fully open source electronic jewelry line designed with elegance in mind. Waiting for you to hack and customize.</p>
+    </div>
+
+    <!-- Order Form -->
+    <div class="space-y-6 border-t border-outline-variant/20 pt-8">
+      {% if target_product != blank %}
+        {% form 'product', target_product, id: 'product-form-installment', class: 'installment caption-large' %}
+          <input type="hidden" name="return_to" value="/checkout">
+          <input type="hidden" name="id" value="{{ target_product.selected_or_first_available_variant.id }}">
+          <div class="flex items-end justify-between">
+            <div>
+              <label class="font-label text-[10px] text-on-surface/50 uppercase block mb-2 tracking-widest">CURRENCY_UNIT_VAL</label>
+              <div class="flex items-baseline gap-2">
+                <span class="font-headline text-4xl font-bold text-primary">{{ target_product.price | money_without_currency | default: '120.00' }}</span>
+                <span class="font-label text-sm text-on-surface/40">{{ cart.currency.iso_code | default: 'EUR' }}</span>
+              </div>
+            </div>
+            <div class="w-32">
+              <label class="font-label text-[10px] text-on-surface/50 uppercase block mb-2">QUANTITY</label>
+              <div class="flex items-center bg-surface-container-high border border-outline-variant/30 h-[42px] overflow-hidden">
+                <button type="button" onclick="kolibriUpdateQty(-1)" class="w-10 h-full flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors font-bold text-lg border-r border-outline-variant/10 cursor-pointer select-none">-</button>
+                <input type="number" name="quantity" id="quantity" value="1" min="1" readonly class="w-12 h-full bg-transparent text-center text-on-surface font-label text-sm border-none focus:ring-0 select-none pointer-events-none">
+                <button type="button" onclick="kolibriUpdateQty(1)" class="w-10 h-full flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors font-bold text-lg border-l border-outline-variant/10 cursor-pointer select-none">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 border-l border-primary/30 pl-4 py-1 space-y-4">
+            <div class="flex justify-between items-start gap-4">
+              <span class="font-label text-[10px] uppercase text-on-surface/40 leading-none">LOGISTICS_STATUS:</span>
+              <div class="text-right flex flex-col items-end gap-1 -mt-0.5">
+                <span class="font-label text-[10px] text-primary uppercase leading-none">
+                  {% if target_product.available %}AVAILABLE_EU{% else %}UNAVAILABLE{% endif %}
+                </span>
+                <span class="font-label text-[8px] text-on-surface/30 uppercase tracking-[0.2em] leading-none">SHIPPING INCLUDED</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-baseline gap-4 pt-2 border-t border-outline-variant/10">
+              <span class="font-label text-[9px] text-on-surface/40 uppercase leading-none">EST_DELIVERY:</span>
+              <span class="font-label text-[9px] text-on-surface/70 uppercase leading-none">7-10 BUSINESS_DAYS</span>
+            </div>
+          </div>
+          <button type="submit" name="add" class="mt-4 w-full bg-inverse-primary text-white py-4 md:py-5 font-headline font-black tracking-widest text-lg hover:bg-primary-container transition-all active:scale-[0.98] animate-pulse-subtle flex flex-col items-center gap-2 group">
+            <span class="text-xl md:text-2xl leading-[1.1]">EXECUTE_PURCHASE</span>
+
+            <!-- Payment Icons (High-Density) -->
+            <div class="flex flex-wrap justify-center gap-3 md:gap-5 w-full mt-1">
+               {% assign payment_types = 'visa,master,american_express,apple_pay,google_pay,paypal' | split: ',' %}
+               {% for type in payment_types %}
+                 <div class="h-[20px] w-auto flex items-center">
+                   {{ type | payment_type_svg_tag: class: 'h-full w-auto rounded-sm shadow-sm' }}
+                 </div>
+               {% endfor %}
+            </div>
+          </button>
+          
+          <style>
+            @keyframes pulse-subtle {
+              0%, 100% { opacity: 1; transform: scale(1); }
+              50% { opacity: 0.92; transform: scale(1.005); }
+            }
+            .animate-pulse-subtle {
+              animation: pulse-subtle 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+          </style>
+        {% endform %}
+      {% else %}
+        <div class="p-8 border border-dashed border-primary/20 text-center bg-primary/5">
+          <p class="font-label text-[10px] uppercase text-primary/60 mb-6 tracking-widest">SYSTEM_STATUS: NO_PRODUCT_LINKED</p>
+          <button class="w-full bg-surface-container-highest text-on-surface/30 py-4 font-headline font-black tracking-widest text-lg cursor-not-allowed border border-outline-variant/20">
+            PURCHASE_DISABLED
+          </button>
+          <p class="mt-4 font-label text-[9px] text-on-surface/40 uppercase">PLEASE_SELECT_PRODUCT_IN_THEME_EDITOR</p>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+
+
+
+</div>
+</div>
+
+{% schema %}
+{
+  "name": "Kolibri Main Section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Featured Product"
+    },
+    {
+      "type": "text",
+      "id": "led_density",
+      "label": "LED Density",
+      "default": "90 INDIVIDUAL LEDs / RING"
+    },
+    {
+      "type": "text",
+      "id": "runtime",
+      "label": "Runtime",
+      "default": "~13 HOURS (STANDARD)"
+    },
+    {
+      "type": "text",
+      "id": "dimensions",
+      "label": "Dimensions",
+      "default": "24 x 26 x 6.36 MM"
+    },
+    {
+      "type": "text",
+      "id": "weight",
+      "label": "Weight",
+      "default": "5.2 GRAMS"
+    },
+    {
+      "type": "text",
+      "id": "power_cell",
+      "label": "Power Source",
+      "default": "CR1220 COIN CELL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kolibri Main Section"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "kolibri-hero",
+      "settings": {
+        "title": "HALO-90",
+        "description": "The next generation of kinetic luminance. A fully open-source electronic jewelry line forged in Berlin.",
+        "button_link": "/products/hlo-90"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
