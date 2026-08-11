@@ -4,16 +4,11 @@
       "type": "kolibri-impressum",
       "settings": {
         "company_name": "OPEN KOLIBRI UG",
-        "management": "MANAGEMENT_OVR: SAWAIZ SYED",
-        "address": "STREET_ADDR: SAMPLE_STREET 42\nGEOLOC: 10115 BERLIN, DE",
-        "phone": "+49 30 00000000",
-        "email": "SAWAIZ@OPENKOLIBRI.COM",
-        "register": "AMTSGERICHT CHARLOTTENBURG, HRB 000000 B",
-        "vat_id": "DE 000 000 000"
+        "management": "Sawaiz Syed",
+        "address": "Berlin, Germany",
+        "email": "sawaiz@openkolibri.com"
       }
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["main"]
 }

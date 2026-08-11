@@ -1,96 +1,49 @@
-<h1 align="center">
-  <img src="./assets/kolibriText.svg" alt="KOLIBRI" width="300">
-  <br>
-  Technical Shopify Theme | HALO-90 Edition
-</h1>
+# KOLIBRI · Shopify theme
 
-<p align="center">
-  <b>A high-performance, diagnostic-inspired Shopify theme for the HALO-90 open-source electronic jewelry line.</b>
-</p>
+Minimal instrument UI for HALO90. Design system: `assets/kolibri.css`.
 
-<p align="center">
-  <a href="#-aesthetic-philosophy">Aesthetic</a> •
-  <a href="#-key-features">Features</a> •
-  <a href="#-getting-started">Getting Started</a> •
-  <a href="#-technical-stack">Stack</a> •
-  <a href="#-project-structure">Structure</a>
-</p>
+## Local development
 
----
+```bash
+# once
+bun install   # or: npm install
 
-## ⚡ Aesthetic Philosophy
+# login (browser) if needed
+bunx shopify auth login
 
-Kolibri is designed with a **Technical HUD (Heads-Up Display)** aesthetic. It prioritizes high-impact visual feedback, diagnostic-style data readouts, and a minimalist "Berlin-industrial" feel.
+# live preview + hot reload
+bun run dev
+```
 
-- **High Contrast**: Deep blacks (`#000000`) paired with vibrant primary accents.
-- **Diagnostic Overlays**: Real-time status indicators, SKU tracking, and hardware revision labels.
-- **Cinematic Motion**: Subtle micro-animations and dynamic transitions that make the interface feel alive.
+Open **http://127.0.0.1:9292**
 
----
+| Page | URL |
+|------|-----|
+| Home | `/` |
+| Product | `/products/hlo-90` |
+| Cart | `/cart` |
 
-## 🚀 Key Features
+## Commands
 
-### 1. Kolibri Hero Section
-A cinematic, full-screen hero component featuring dynamic background support (image/video), text-driven layout, and secondary technical metadata offsets.
+| Script | What |
+|--------|------|
+| `bun run dev` | Local theme server (dev theme) |
+| `bun run push` | Upload theme to store |
+| `bun run check` | Theme Check lint |
 
-### 2. Kolibri Landing (Integrated Diagnostic Experience)
-The core product experience. Features include:
-- **Technical Gallery**: A synchronized image viewer with HUD overlays.
-- **Hardware Selection Grid**: Diagnostic thumbnail navigation with "FIG_XX" identifiers.
-- **Real-time Status Bar**: Interactive system response indicators.
-- **Streamlined Checkout**: Direct `EXECUTE_PURCHASE` integration for reduced friction.
+## Structure
 
-### 3. Kolibri Footer
-A minimalist dashboard footer that provides global registry status, location tracking, and unified navigation.
+```
+layout/theme.liquid     shell + fonts
+assets/kolibri.css      design system
+assets/k-viewer.js      CASE/BOARD 3D viewer
+assets/*.glb            CAD models
+sections/kolibri-*.liquid  home + product
+snippets/k-header|footer
+```
 
----
+Shopify only supplies product price, images, cart. Copy and design are fixed defaults.
 
-## 🛠 Getting Started
+## CAD source
 
-### Prerequisites
-
-- [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) (v3.0+)
-- Node.js (Latest LTS)
-- A Shopify Development Store
-
-### Local Development
-
-1. **Clone the repository**:
-   ```bash
-   git clone git@github.com:openKolibri/web.git
-   cd web
-   ```
-
-2. **Login to Shopify**:
-   ```bash
-   shopify login --store your-dev-store.myshopify.com
-   ```
-
-3. **Start Development Server**:
-   ```bash
-   shopify theme dev
-   ```
-
----
-
-## 🏗 Technical Stack
-
-- **Liquid**: Shopify's flexible templating engine.
-- **TailwindCSS**: Utilized for rapid HUD layout construction and responsive utility styling.
-- **Vanilla JavaScript**: Lightweight, performant interaction logic for the gallery and cart.
-- **JSON Templates**: 100% compliant with Shopify Online Store 2.0 standards.
-
----
-
-## 📂 Project Structure
-
-- `assets/`: Global CSS styles (`critical.css`) and branding SVG assets.
-- `sections/`: Custom Kolibri modules (prefixed with `kolibri-`).
-- `snippets/`: Reusable Liquid logic fragments.
-- `layout/`: The core `theme.liquid` engine.
-
----
-
-## 📜 License
-
-Open-sourced under the MIT License. Designed and forged in Berlin.
+Models come from sibling repo `../halo-90` (case STL → GLB, PCB via `kicad-cli pcb export glb`).

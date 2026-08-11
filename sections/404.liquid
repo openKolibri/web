@@ -1,23 +1,17 @@
-{% comment %}
-  This section is used in the 404 template to render page shown when customers
-  enter an invalid store URL.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/404
-{% endcomment %}
-
-<h1>{{ '404.title' | t }}</h1>
-
-<p>
-  {{ '404.not_found' | t }}
-</p>
-
-<a href="{{ routes.all_products_collection_url }}">
-  {{ '404.back_to_shopping' | t }}
-</a>
-
+<div class="page">
+  <div class="frame">
+    <i class="m" aria-hidden="true"></i>
+    <div class="hero">
+      <h1 class="h1">404</h1>
+      <p class="lead">NOT FOUND</p>
+      <div class="actions">
+        <a class="btn" href="{{ routes.root_url }}">HOME</a>
+        <a class="btn ghost" href="/products/hlo-90">HALO90</a>
+      </div>
+    </div>
+    {% render 'k-footer' %}
+  </div>
+</div>
 {% schema %}
-{
-  "name": "t:general.404",
-  "settings": []
-}
+{ "name": "404", "settings": [] }
 {% endschema %}

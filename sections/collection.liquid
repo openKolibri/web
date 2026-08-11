@@ -1,47 +1,25 @@
-{% comment %}
-  This section is used in the collection template to render collection page
-  listing all products within a collection.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
-{% endcomment %}
-
-<h1>{{ collection.title }}</h1>
-
-<div class="collection-products">
-  {% paginate collection.products by 20 %}
-    {% for product in collection.products %}
-      <div class="collection-product">
-        {% if product.featured_image %}
-          {% render 'image',
-            class: 'collection-product__image',
-            image: product.featured_image,
-            url: product.url,
-            width: 400,
-            height: 400,
-            crop: 'center'
-          %}
-        {% endif %}
-        <div class="collection-product__content">
-          <p>{{ product.title | escape | link_to: product.url }}</p>
-          <p>{{ product.price | money }}</p>
-        </div>
+<div class="page">
+  <div class="frame">
+    <i class="m" aria-hidden="true"></i>
+    <div class="util">
+      <h1 class="h1">{{ collection.title | default: 'COLLECTION' }}</h1>
+      <p class="lbl" style="margin-bottom:20px">{{ collection.products_count }} ITEMS</p>
+      <div class="hw" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">
+        {% for product in collection.products %}
+          <a href="{{ product.url }}" style="border:1px solid var(--line);border-radius:4px;overflow:hidden;opacity:.9">
+            {% if product.featured_image %}
+              <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title | escape }}" loading="lazy" width="400" height="400" style="width:100%;aspect-ratio:1;object-fit:cover">
+            {% endif %}
+            <p class="lbl" style="padding:10px;color:var(--head)">{{ product.title }}</p>
+          </a>
+        {% else %}
+          <p class="lbl">EMPTY</p>
+        {% endfor %}
       </div>
-    {% endfor %}
-
-    {{ paginate | default_pagination }}
-  {% endpaginate %}
+    </div>
+    {% render 'k-footer' %}
+  </div>
 </div>
-
-{% stylesheet %}
-  .collection-products {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
-  }
-{% endstylesheet %}
-
 {% schema %}
-{
-  "name": "t:general.collection",
-  "settings": []
-}
+{ "name": "Collection", "settings": [] }
 {% endschema %}

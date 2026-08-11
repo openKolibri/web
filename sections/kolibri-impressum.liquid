@@ -1,209 +1,54 @@
-<div class="max-w-[1600px] mx-auto px-6 md:px-12 py-12 md:py-24">
-  <!-- Status Header (Consistent HUD Aesthetic) -->
-  <div class="mb-12 border-b border-outline-variant/20 pb-6 flex flex-col md:flex-row justify-between items-end gap-6">
-    <div>
-      <h1 class="font-headline text-5xl md:text-7xl font-thin tracking-tighter uppercase mb-4 opacity-90 leading-none">RE_IMPRESSUM</h1>
-      <div class="flex items-center gap-4">
-        <span class="bg-primary/10 text-primary px-2 py-0.5 font-label text-[9px] border border-primary/20 tracking-widest uppercase">ID: /hlo/90/manifest</span>
-        <span class="text-on-surface/30 font-label text-[10px] uppercase tracking-widest">STATUS: LEGAL_COMPLIANCE_PASS</span>
+<div class="page">
+  <div class="frame">
+    <i class="m" aria-hidden="true"></i>
+    <div class="util">
+      <h1 class="h1">IMPRESSUM</h1>
+      <p class="lbl" style="margin-bottom:20px">LEGAL · DE</p>
+
+      <div class="panel" style="margin-bottom:12px">
+        <div class="sec"><i>01</i><b>PROVIDER</b></div>
+        <p class="copy">
+          {{ section.settings.company_name | default: 'OPEN KOLIBRI UG' }}<br>
+          {{ section.settings.management | default: 'Sawaiz Syed' }}<br>
+          {{ section.settings.address | newline_to_br }}
+        </p>
       </div>
+
+      <div class="panel" style="margin-bottom:12px">
+        <div class="sec"><i>02</i><b>CONTACT</b></div>
+        <p class="copy">
+          {% if section.settings.email != blank %}<a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a><br>{% endif %}
+          {% if section.settings.phone != blank %}{{ section.settings.phone }}{% endif %}
+        </p>
+      </div>
+
+      <div class="panel" style="margin-bottom:12px">
+        <div class="sec"><i>03</i><b>REGISTER</b></div>
+        <p class="copy">
+          {{ section.settings.register }}<br>
+          {{ section.settings.vat_id }}
+        </p>
+      </div>
+
+      {% if page.content != blank %}
+        <div class="panel copy">{{ page.content }}</div>
+      {% endif %}
     </div>
-    <div class="flex items-center gap-2 font-label text-[10px] text-on-surface/40 uppercase tracking-widest">
-      <span>REF_DATE:</span>
-      <span class="text-on-surface/70 underline underline-offset-4 decoration-primary/30">{{ 'now' | date: "%Y%m%d" }}</span>
-    </div>
-  </div>
-
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-    <!-- Legal Registry (Left) -->
-    <div class="lg:col-span-8 space-y-12">
-      
-      <!-- Section 01: Entity Identification -->
-      <div class="space-y-6">
-        <div class="flex items-center gap-4">
-          <div class="w-1.5 h-1.5 bg-primary animate-pulse"></div>
-          <h2 class="font-label text-[11px] text-primary uppercase font-bold tracking-[0.3em]">RE_ENTITY_ID</h2>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 border border-outline-variant/10 p-8 bg-surface-container-low relative overflow-hidden group">
-          <div class="absolute top-0 right-0 p-2 opacity-10">
-            <span class="font-label text-[40px] font-black uppercase">01</span>
-          </div>
-          <div class="space-y-4">
-            <div>
-              <p class="font-label text-[9px] text-on-surface/40 uppercase tracking-widest mb-1">LEGAL_NAME:</p>
-              <p class="font-headline text-2xl font-bold uppercase tracking-tight">{{ section.settings.company_name | default: 'KOLIBRI HARDWARE BERLIN' }}</p>
-            </div>
-            <div>
-              <p class="font-label text-[9px] text-on-surface/40 uppercase tracking-widest mb-1">REPRESENTED_BY:</p>
-              <p class="font-label text-sm text-on-surface/90 uppercase tracking-wider">{{ section.settings.management | default: 'MANAGEMENT_OVR: JANE_DOE' }}</p>
-            </div>
-          </div>
-          <div class="space-y-4">
-            <div>
-              <p class="font-label text-[9px] text-on-surface/40 uppercase tracking-widest mb-1">LOCATION_ID:</p>
-              <p class="font-label text-sm text-on-surface/70 uppercase leading-relaxed tracking-wider">
-                {{ section.settings.address | default: 'STREET_ADDR: SAMPLE_STREET 42<br>GEOLOC: 10115 BERLIN, DE' | newline_to_br }}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Section 02: Communication Interface -->
-      <div class="space-y-6">
-        <div class="flex items-center gap-4">
-          <div class="w-1.5 h-1.5 bg-primary animate-pulse"></div>
-          <h2 class="font-label text-[11px] text-primary uppercase font-bold tracking-[0.3em]">RE_COMM_INTERFACE</h2>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border border-outline-variant/10 bg-surface-container-low select-none">
-          <div class="p-8 border-r border-outline-variant/10 hover:bg-surface-container-high transition-colors">
-            <p class="font-label text-[9px] text-on-surface/40 uppercase tracking-widest mb-2">TELECOM:</p>
-            <p class="font-headline text-lg font-bold text-on-surface/90">{{ section.settings.phone | default: '+49 30 00000000' }}</p>
-          </div>
-          <div class="p-8 border-r border-outline-variant/10 hover:bg-surface-container-high transition-colors">
-            <p class="font-label text-[9px] text-on-surface/40 uppercase tracking-widest mb-2">SECURE_MAIL:</p>
-            <p class="font-headline text-lg font-bold text-primary">{{ section.settings.email | default: 'HELLO@KOLIBRI.DE' }}</p>
-          </div>
-          <div class="p-8 hover:bg-surface-container-high transition-colors">
-            <p class="font-label text-[9px] text-on-surface/40 uppercase tracking-widest mb-2">DOMAIN_HOST:</p>
-            <p class="font-headline text-lg font-bold text-on-surface/90">{{ shop.domain }}</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Section 03: Registry & Fiscal Identifiers -->
-      <div class="space-y-6">
-        <div class="flex items-center gap-4">
-          <div class="w-1.5 h-1.5 bg-primary animate-pulse"></div>
-          <h2 class="font-label text-[11px] text-primary uppercase font-bold tracking-[0.3em]">RE_IDENT_LOG</h2>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 border border-outline-variant/10 p-8 bg-surface-container-lowest">
-          <div class="space-y-6">
-            <div class="flex justify-between items-center border-b border-outline-variant/5 pb-2">
-              <span class="font-label text-[9px] text-on-surface/40 uppercase">COMMERCIAL_REG:</span>
-              <span class="font-label text-[10px] font-bold text-on-surface/70">{{ section.settings.register | default: 'AMTSGERICHT CHARLOTTENBURG, HRB 000000 B' }}</span>
-            </div>
-            <div class="flex justify-between items-center border-b border-outline-variant/5 pb-2">
-              <span class="font-label text-[9px] text-on-surface/40 uppercase">VAT_IDENTIFIER:</span>
-              <span class="font-label text-[10px] font-bold text-on-surface/70">{{ section.settings.vat_id | default: 'DE 000 000 000' }}</span>
-            </div>
-          </div>
-          <div class="bg-surface-container/30 p-4 border border-outline-variant/10">
-            <p class="font-label text-[8px] text-on-surface/40 uppercase tracking-[0.3em] mb-3">ODR_COMPLIANCE_LAYER:</p>
-            <p class="font-label text-[10px] text-on-surface/60 leading-relaxed uppercase">
-              The European Commission provides a platform for online dispute resolution (OS), which you can find here: 
-              <a href="https://ec.europa.eu/consumers/odr/" class="text-primary hover:underline underline-offset-4 decoration-primary/30">CLICK_TO_ACCESS</a>.
-              We are not obliged or willing to participate in a dispute resolution procedure before a consumer arbitration board.
-            </p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Technical Sidebar (Right) -->
-    <div class="lg:col-span-4 self-start">
-      <div class="bg-surface-container p-8 border border-outline-variant/20 relative shadow-2xl">
-        <div class="absolute -top-px left-8 right-8 h-px bg-primary/30"></div>
-        
-        <div class="mb-8 space-y-4">
-          <h4 class="font-label text-[10px] text-primary uppercase font-bold tracking-widest border-b border-outline-variant/10 pb-2">DIAGNOSTIC_DATA</h4>
-          <div class="space-y-4">
-            <div class="flex justify-between items-center">
-              <span class="font-label text-[9px] text-on-surface/30 uppercase">ENCRYPTION:</span>
-              <span class="font-label text-[9px] text-green-500/80 uppercase font-bold">256_BIT_AES</span>
-            </div>
-            <div class="flex justify-between items-center">
-              <span class="font-label text-[9px] text-on-surface/30 uppercase">ACCESS_LEVEL:</span>
-              <span class="font-label text-[9px] text-on-surface/70 uppercase">PUBLIC_MANIFEST</span>
-            </div>
-            <div class="flex justify-between items-center">
-              <span class="font-label text-[9px] text-on-surface/30 uppercase">LEG_REF_VAL:</span>
-              <span class="font-label text-[9px] text-on-surface/70 uppercase">EU_GERMAN_LAW</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="p-4 bg-background/40 border border-outline-variant/10 group cursor-default">
-          <div class="flex justify-between items-center mb-2">
-             <span class="font-label text-[8px] text-on-surface/20 uppercase tracking-[0.4em]">SYSTEM_LOG:</span>
-             <div class="flex gap-0.5">
-               <div class="w-1 h-3 bg-primary/40 animate-[pulse_2s_infinite]"></div>
-               <div class="w-1 h-3 bg-primary/20 animate-[pulse_2.5s_infinite]"></div>
-               <div class="w-1 h-3 bg-primary/60 animate-[pulse_1.5s_infinite]"></div>
-             </div>
-          </div>
-          <p class="font-label text-[8px] text-on-surface/30 uppercase leading-loose tracking-widest">
-            LOADING_LEGAL_ASSETS...<br>
-            VALIDATING_ENTITY...<br>
-            OVR_STRIKE_COMPLETED
-          </p>
-        </div>
-      </div>
-
-      <div class="mt-8 flex flex-col items-center gap-4 opacity-20 hover:opacity-40 transition-opacity cursor-default">
-        <div class="h-px w-full bg-outline-variant"></div>
-        <img alt="KOLIBRI" class="h-8 w-auto grayscale" src="{{ 'kolibriBird.svg' | asset_url }}"/>
-        <p class="font-label text-[8px] uppercase tracking-[0.6em] text-center">SECURE_SHELL_INITIALIZED</p>
-      </div>
-    </div>
+    {% render 'k-footer' %}
   </div>
 </div>
 
 {% schema %}
 {
-  "name": "Kolibri Impressum",
+  "name": "Impressum",
   "settings": [
-    {
-      "type": "text",
-      "id": "company_name",
-      "label": "Company Legal Name",
-      "default": "OPEN KOLIBRI UG"
-    },
-    {
-      "type": "text",
-      "id": "management",
-      "label": "Managing Director / Representative",
-      "default": "MANAGEMENT_OVR: SAWAIZ SYED"
-    },
-    {
-      "type": "textarea",
-      "id": "address",
-      "label": "Business Address",
-      "default": "STREET_ADDR: SAMPLE_STREET 42\nGEOLOC: 10115 BERLIN, DE"
-    },
-    {
-      "type": "text",
-      "id": "phone",
-      "label": "Phone Number",
-      "default": "+49 30 00000000"
-    },
-    {
-      "type": "text",
-      "id": "email",
-      "label": "Secure Email Address",
-      "default": "SAWAIZ@OPENKOLIBRI.COM"
-    },
-    {
-      "type": "text",
-      "id": "register",
-      "label": "Commercial Register Details",
-      "default": "AMTSGERICHT CHARLOTTENBURG, HRB 000000 B"
-    },
-    {
-      "type": "text",
-      "id": "vat_id",
-      "label": "VAT Identification Number",
-      "default": "DE 000 000 000"
-    }
-  ],
-  "presets": [
-    {
-      "name": "Kolibri Impressum"
-    }
+    { "type": "text", "id": "company_name", "label": "Company", "default": "OPEN KOLIBRI UG" },
+    { "type": "text", "id": "management", "label": "Management", "default": "Sawaiz Syed" },
+    { "type": "textarea", "id": "address", "label": "Address", "default": "Berlin, Germany" },
+    { "type": "text", "id": "email", "label": "Email", "default": "sawaiz@openkolibri.com" },
+    { "type": "text", "id": "phone", "label": "Phone" },
+    { "type": "text", "id": "register", "label": "Register" },
+    { "type": "text", "id": "vat_id", "label": "VAT ID" }
   ]
 }
 {% endschema %}

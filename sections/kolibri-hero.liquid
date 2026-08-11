@@ -1,95 +1,21 @@
-<div class="relative w-full h-screen flex items-center justify-center overflow-hidden bg-background">
-  <!-- Dynamic Hero Image -->
-  <div class="absolute inset-0 z-0">
-    {% if section.settings.image != blank %}
-      <img src="{{ section.settings.image | img_url: '2000x' }}" class="w-full h-full object-cover opacity-20 grayscale transition-transform duration-1000 hover:scale-105" alt="{{ section.settings.title }}">
-    {% else %}
-      <div class="absolute inset-0 bg-background flex items-center justify-center">
-         <img src="{{ 'hero-bg.jpg' | asset_url }}" class="w-full h-full object-cover opacity-20 grayscale" alt="Kolibri New Night Hero"/>
-      </div>
-    {% endif %}
-    <div class="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-80"></div>
-  </div>
-
-  <!-- Content Overlay -->
-  <div class="relative z-10 text-center max-w-4xl px-6">
-    <div class="mb-8 flex justify-center">
-      <a href="/" class="block decoration-none">
-        <img alt="KOLIBRI" class="h-16 w-auto brightness-200" src="{{ 'kolibriText.svg' | asset_url }}"/>
-      </a>
-    </div>
-    <div class="inline-block px-4 py-1 border border-inverse-primary/30 bg-inverse-primary/10 text-inverse-primary font-label text-[10px] tracking-[0.3em] uppercase mb-8 animate-pulse">
-      {{ section.settings.subtitle | default: 'SYSTEM_STATUS: ONLINE' }}
-    </div>
-    
-    <h1 class="font-headline text-7xl md:text-9xl font-thin tracking-tighter uppercase mb-6 leading-none text-on-surface">
-      {{ section.settings.title | default: 'HALO-90' }}
-    </h1>
-    
-    <p class="font-label text-xs md:text-sm text-on-surface/60 max-w-xl mx-auto mb-12 tracking-wide leading-relaxed uppercase">
-      {{ section.settings.description | default: 'The next generation of kinetic luminance. A fully open-source electronic jewelry line forged in Berlin.' }}
+<div class="page page--plain">
+  <div class="hero">
+    <p class="lbl" style="display:inline-flex;align-items:center;gap:8px;color:var(--acc);margin-bottom:14px">
+      <span class="dot"></span> ONLINE
     </p>
-
-    <div class="flex flex-col md:flex-row items-center justify-center gap-6">
-      <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="group relative px-10 py-5 bg-inverse-primary text-on-inverse-primary border border-inverse-primary font-headline font-black tracking-[0.2em] uppercase transition-all hover:bg-transparent hover:text-inverse-primary active:scale-95">
-        <span>ENTER_REGISTRY</span>
-      </a>
-      
-      <div class="flex items-center gap-4 text-on-surface/30 font-label text-[10px] tracking-widest uppercase">
-        <span>0v7_REVISION</span>
-        <span class="w-1 h-1 bg-on-surface/20 rounded-full"></span>
-        <span>KINETIC_SYNC_ENABLED</span>
-      </div>
+    <h1 class="h1">HALO90</h1>
+    <p class="lead">AMP YOUR PRESENCE</p>
+    <p class="sub">Motion reactive LED earrings.<br>Open hardware · Berlin.</p>
+    <div class="actions">
+      <a class="btn" href="/products/hlo-90">BUY · 120 EUR</a>
+      <a class="btn ghost" href="/products/hlo-90#stage">VIEW 3D</a>
+      <a class="btn ghost" href="https://github.com/openKolibri/halo-90" rel="noopener" target="_blank">SOURCE</a>
     </div>
+    <p class="lbl" style="margin-top:22px">SHIPPING INCLUDED · EU STOCK</p>
   </div>
-
-  <!-- Technical Corner Elements -->
-  <div class="absolute bottom-20 left-10 hidden lg:block border-l border-outline-variant/30 pl-4 py-2">
-    <p class="font-label text-[9px] text-on-surface/40 uppercase tracking-widest leading-loose">
-      COORDINATES: 52.5200° N, 13.4050° E<br/>
-      SCAN_PHASE: READY<br/>
-      OBJECT_SYNC: NOMINAL
-    </p>
-  </div>
+  {% render 'k-footer' %}
 </div>
 
 {% schema %}
-{
-  "name": "Kolibri Video Hero",
-  "settings": [
-    {
-      "type": "image_picker",
-      "id": "image",
-      "label": "Hero Image (Static)"
-    },
-    {
-      "type": "text",
-      "id": "subtitle",
-      "label": "Subtitle",
-      "default": "SYSTEM_STATUS: ONLINE"
-    },
-    {
-      "type": "text",
-      "id": "title",
-      "label": "Title",
-      "default": "HALO-90"
-    },
-    {
-      "type": "textarea",
-      "id": "description",
-      "label": "Description",
-      "default": "The next generation of kinetic luminance. A fully open-source electronic jewelry line forged in Berlin."
-    },
-    {
-      "type": "url",
-      "id": "button_link",
-      "label": "Button Link"
-    }
-  ],
-  "presets": [
-    {
-      "name": "Kolibri Video Hero"
-    }
-  ]
-}
+{ "name": "Home", "settings": [], "presets": [{ "name": "Home" }] }
 {% endschema %}

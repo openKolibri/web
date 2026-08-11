@@ -1,4 +1,13 @@
 {
+  "name": "kolibri-theme",
+  "private": true,
+  "scripts": {
+    "dev": "shopify theme dev --store qjneaa-9y.myshopify.com --host 127.0.0.1 --port 9292",
+    "push": "shopify theme push --store qjneaa-9y.myshopify.com",
+    "push:dev": "shopify theme push --store qjneaa-9y.myshopify.com --development",
+    "check": "shopify theme check",
+    "list": "shopify theme list --store qjneaa-9y.myshopify.com"
+  },
   "dependencies": {
     "@shopify/cli": "^3.93.0"
   }
